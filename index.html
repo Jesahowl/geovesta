@@ -153,6 +153,26 @@ html, body { touch-action: manipulation; }
 		</div>
 
 		<script>
+// A home-screen app keeps an old copy of this page: ask the site which game is newest and reload once if it's another.
+(function () {
+	if (location.hostname !== 'jesahowl.github.io') {
+		return;
+	}
+	const mine = 'game_1796424749.txt';
+	fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
+		return r.ok ? r.text() : '';
+	}).then(function (v) {
+		v = (v || '').trim();
+		let tried = '';
+		try { tried = sessionStorage.getItem('gvTried') || ''; } catch (e) {}
+		if (v && v !== mine && tried !== v) {
+			try { sessionStorage.setItem('gvTried', v); } catch (e) {}
+			location.replace(location.pathname + '?v=' + Date.now() + location.hash);
+		}
+	}).catch(function () {});
+})();
+		</script>
+		<script>
 // The engine and game data are shipped as gzipped base64 text (engine.txt, game.txt); unpack them here.
 (function () {
 	const realFetch = window.fetch.bind(window);
