@@ -22,7 +22,7 @@ html, body, #canvas {
 
 body {
 	color: white;
-	background-color: black;
+	background-color: #8B5CF6;
 	overflow: hidden;
 	touch-action: none;
 }
@@ -47,7 +47,7 @@ body {
 }
 
 #status {
-	background-color: #242424;
+	background-color: #8B5CF6;   /* GeoVesta purple, like the phone's launch screen */
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
@@ -80,10 +80,20 @@ body {
 }
 
 #status-progress {
-	bottom: 10%;
-	width: 50%;
+	bottom: 120px;
+	width: 190px;
+	height: 8px;
 	margin: 0 auto;
+	border: none;
+	border-radius: 4px;
+	overflow: hidden;
+	-webkit-appearance: none;
+	appearance: none;
+	background: rgba(255, 255, 255, 0.25);
 }
+#status-progress::-webkit-progress-bar { background: rgba(255, 255, 255, 0.25); border-radius: 4px; }
+#status-progress::-webkit-progress-value { background: #fff; border-radius: 4px; }
+#status-progress::-moz-progress-bar { background: #fff; border-radius: 4px; }
 
 #status-notice {
 	background-color: #5b3943;
@@ -146,7 +156,7 @@ html, body { touch-action: manipulation; }
 // The engine and game data are shipped as gzipped base64 text (engine.txt, game.txt); unpack them here.
 (function () {
 	const realFetch = window.fetch.bind(window);
-	const packed = { 'index.wasm': [['engine1.txt', 'engine2.txt', 'engine3.txt', 'engine4.txt'], 'application/wasm'], 'index.pck': [['game_1796359603.txt'], 'application/octet-stream'] };
+	const packed = { 'index.wasm': [['engine1.txt', 'engine2.txt', 'engine3.txt', 'engine4.txt'], 'application/wasm'], 'index.pck': [['game_1796376946.txt'], 'application/octet-stream'] };
 	window.fetch = function (input, init) {
 		const url = typeof input === 'string' ? input : input.url;
 		const key = Object.keys(packed).find(function (k) { return url.endsWith(k); });
