@@ -158,7 +158,7 @@ html, body { touch-action: manipulation; }
 	if (location.hostname !== 'jesahowl.github.io') {
 		return;
 	}
-	const mine = 'game_1796529082.txt';
+	const mine = 'game_1796529221.txt';
 	fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
 		return r.ok ? r.text() : '';
 	}).then(function (v) {
@@ -176,7 +176,7 @@ html, body { touch-action: manipulation; }
 // The engine and game data are shipped as gzipped base64 text (engine.txt, game.txt); unpack them here.
 (function () {
 	const realFetch = window.fetch.bind(window);
-	const packed = { 'index.wasm': [['engine1.txt', 'engine2.txt', 'engine3.txt', 'engine4.txt'], 'application/wasm'], 'index.pck': [['game_1796529082.txt'], 'application/octet-stream'] };
+	const packed = { 'index.wasm': [['engine1.txt', 'engine2.txt', 'engine3.txt', 'engine4.txt'], 'application/wasm'], 'index.pck': [['game_1796529221.txt'], 'application/octet-stream'] };
 	window.fetch = function (input, init) {
 		const url = typeof input === 'string' ? input : input.url;
 		const key = Object.keys(packed).find(function (k) { return url.endsWith(k); });
