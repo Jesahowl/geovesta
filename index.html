@@ -13,6 +13,12 @@
 		<meta name="apple-mobile-web-app-status-bar-style" content="default">
 		<meta name="theme-color" content="#F3F5FB">
 		<title>GeoVesta</title>
+		<script>
+			// A tapped push notification (sw.js) tells the open game what it's about; the game reads window.gvOpen
+			if ('serviceWorker' in navigator) {
+				navigator.serviceWorker.addEventListener('message', (e) => { if (e.data && e.data.gvOpen) { window.gvOpen = e.data.gvOpen; } });
+			}
+		</script>
 		<style>
 html, body, #canvas {
 	margin: 0;
